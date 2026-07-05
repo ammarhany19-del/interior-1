@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة تسويقية متكاملة | مصممة داخلية</title>
+    <style>
+        :root {
+            --bg-dark: #161616;
+            --bg-light: #FAF8F5;
+            --bg-card: #FFFFFF;
+            --text-dark: #2A2A2A;
+            --text-light: #EEEEEE;
+            --accent-gold: #C5A880;
+            --accent-gold-hover: #B8976C;
+            --muted-clay: #A38A75;
+            --border-light: #EAE5DF;
+            --shadow-premium: 0 12px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Amiri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .deck-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 6rem;
+            background-color: var(--bg-light);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Dark Theme Slides (Title & Conclusion) */
+        .slide.theme-dark {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .slide.theme-dark h1 {
+            color: #FFFFFF;
+        }
+
+        .slide.theme-dark p {
+            color: #C0C0C0;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1300px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Typography */
+        h1.slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        h1.slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .slide.theme-dark h1.slide-title::after {
+            background-color: var(--accent-gold);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--muted-clay);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Layout Elements */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .premium-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            padding: 2rem;
+            box-shadow: var(--shadow-premium);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .premium-card h3 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .premium-card.accent-border {
+            border-right: 4px solid var(--accent-gold);
+        }
+
+        /* Custom Lists inside cards */
+        ul.premium-list {
+            list-style: none;
+        }
+
+        ul.premium-list li {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #4A4A4A;
+        }
+
+        ul.premium-list li::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* High-End Matrix Tables */
+        .premium-table-wrapper {
+            width: 100%;
+            overflow-y: auto;
+            max-height: 70vh;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .premium-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            background: var(--bg-card);
+        }
+
+        .premium-table th {
+            background-color: #222222;
+            color: #FFFFFF;
+            padding: 1.2rem 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .premium-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .premium-table tr:nth-child(even) {
+            background-color: #FAF9F6;
+        }
+
+        .premium-table tr:hover {
+            background-color: #F1ECE6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .badge-gold { background-color: rgba(197, 168, 128, 0.2); color: #8C6D3F; border: 1px solid var(--accent-gold); }
+        .badge-dark { background-color: #2A2A2A; color: #FFFFFF; }
+
+        /* Navigation Controls */
+        .nav-controls {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-gold);
+            color: #FFFFFF;
+        }
+
+        .slide-indicator {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: var(--muted-clay);
+            font-weight: 600;
+        }
+
+        .slide.theme-dark ~ .nav-controls .slide-indicator {
+            color: #FFFFFF;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: rgba(0,0,0,0.05);
+            z-index: 101;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent-gold);
+            transition: width 0.3s linear;
+        }
+
+        /* Title Layout Extra */
+        .title-layout {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .title-layout h1 {
+            font-size: 4.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .title-divider {
+            width: 120px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 2rem auto;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            font-size: 1.1rem;
+            color: var(--muted-clay);
+        }
+
+        .meta-item strong {
+            color: #FFFFFF;
+        }
+
+        /* Custom Scrollbar for wrappers */
+        .premium-table-wrapper::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .premium-table-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .premium-table-wrapper::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="deck-container">
+
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <div class="slide theme-dark active">
+            <div class="slide-content" style="justify-content: center;">
+                <div class="title-layout">
+                    <p class="subtitle" style="color: var(--accent-gold);">إستراتيجية تسويقية متكاملة</p>
+                    <h1>خطة تسويقية شاملة لمدة 3 أشهر<br>لمصممة داخلية محترفة</h1>
+                    <div class="title-divider"></div>
+                    <p style="font-size: 1.4rem; font-style: italic; margin-bottom: 3rem;">"صياغة التموضع البصري والانتشار الفيروسي في السوق السعودي الرقمي"</p>
+                    <div class="meta-info">
+                        <div class="meta-item">المدة الاستراتيجية: <strong>3 أشهر</strong></div>
+                        <div class="meta-item">الميزانية الإعلانية الإجمالية: <strong>4500 ريال سعودي</strong></div>
+                        <div class="meta-item">السوق المستهدف: <strong>المملكة العربية السعودية</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: SWOT ANALYSIS -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">01. تحليل الأعمال الفني</p>
+                <h1 class="slide-title">مصفوفة SWOT الشاملة</h1>
+                <div class="grid-2" style="margin-top: 1rem;">
+                    <div class="premium-card accent-border">
+                        <h3>نقاط القوة (Strengths)</h3>
+                        <ul class="premium-list">
+                            <li>خبرة عملية حقيقية بمشاريع منفذة ميدانياً وليست نظرية فقط.</li>
+                            <li>تأهيل تدريبي متعدد عبر كورسات معتمدة عميقة بالتصميم الداخلي.</li>
+                            <li>مرحلة تصوير احترافي للبورتفوليو تضمن صدمة بصرية راقية من اليوم الأول.</li>
+                            <li>الهوية النسائية السعودية تمنح قرباً وثقة قصوى مع شريحة عريضات المجالس والأجنحة.</li>
+                        </ul>
+                    </div>
+                    <div class="premium-card" style="border-right: 4px solid #D9534F;">
+                        <h3>نقاط الضعف (Weaknesses)</h3>
+                        <ul class="premium-list">
+                            <li>انعدام تام للحضور الرقمي المسبق (الانطلاق من نقطة الصفر المطلق).</li>
+                            <li>ميزانية إعلانية رشيقة ومحدودة نسبياً (1500 ريال شهرياً).</li>
+                            <li>عدم وجود بورتفوليو منشور بالكامل متكامل الحلقات رقمياً.</li>
+                            <li>غياب فريق الدعم التشغيلي المستقل (إنتاج، مونتاج، تنمية) والعمل الفردي.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="premium-card" style="border-right: 4px solid #5CB85C;">
+                        <h3>الفرص (Opportunities)</h3>
+                        <ul class="premium-list">
+                            <li>طفرة عقارية وإنشائية كبرى بالمملكة (رؤية 2030، مشاريع الإسكان، الرياض الجديدة).</li>
+                            <li>تنامي سيكولوجية الطلب على "الهوية المعمارية الخليجية/السعودية المودرن".</li>
+                            <li>طبيعة محتوى التصميم الجذاب بصرياً (قبل/بعد) القابل للانتشار الفيروسي الفطري.</li>
+                        </ul>
+                    </div>
+                    <div class="premium-card" style="border-right: 4px solid #F0AD4E;">
+                        <h3>التحديات (Challenges)</h3>
+                        <ul class="premium-list">
+                            <li>منافسة شرسة من مكاتب هندسية عريقة ذات ميزانيات ضخمة.</li>
+                            <li>دورة اتخاذ القرار الطويلة لدى عميل التصميم التي تتطلب بناء ثقة تراكمية.</li>
+                            <li>الاعتماد الشديد على الجذب العضوي لتعويض محدودية الإنفاق الترويجي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: MARKET SITUATION -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">01. تحليل الأعمال الفني</p>
+                <h1 class="slide-title">وضع السوق والتعامل مع التحديات</h1>
+                <div class="grid-3" style="margin-top: 1rem; margin-bottom: 2rem;">
+                    <div class="premium-card">
+                        <h3>سيكولوجية السوق السعودي</h3>
+                        <p style="line-height: 1.6; font-size: 1.05rem; color: #555;">يشهد قطاع التصميم نمواً متسارعاً متأثراً بالوعي المتزايد بالأهمية الوظيفية والجمالية للمساحات (السكنية والتجارية)، وتعد منصات إنستقرام، تيك توك، وسناب شات المحركات الأساسية لقرارات الشراء بالمملكة.</p>
+                    </div>
+                    <div class="premium-card">
+                        <h3>الصوت المتفرد المقترح</h3>
+                        <p style="line-height: 1.6; font-size: 1.05rem; color: #555;">الانتقال من النبرة الهندسية الجافة والباردة السائدة إلى أسلوب "الاستشارة الإنسانية الصادقة والمقربة"، عبر تفكيك أسرار التغيير المعماري وسرد كواليس اختيار الألوان والخامات.</p>
+                    </div>
+                    <div class="premium-card">
+                        <h3>استغلال فترة التحضير</h3>
+                        <p style="line-height: 1.6; font-size: 1.05rem; color: #555;">تحويل كواليس تصوير البورتفوليو وإعداد النماذج إلى قصة درامية مشوقة (Behind the Scenes) تُبث للجمهور لبناء ترقب جماهيري حاشد قبل تدشين الحسابات رسمياً.</p>
+                    </div>
+                </div>
+                
+                <div class="premium-table-wrapper">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">التحدي المرصود</th>
+                                <th style="width: 70%;">الحل الاستراتيجي المقترح</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>غياب بورتفوليو منشور بالكامل</strong></td>
+                                <td>استغلال مرحلة تصوير المشاريع الحالية كمحتوى بحد ذاته (الكواليس، لقطات الماكرو للتفاصيل، هندسة التشويق).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ميزانية إعلانية رشيقة (1500 ريال)</strong></td>
+                                <td>توجيه 80% من المجهود لتوليد نمو عضوي فيروسي، وحصر التمويل المدفوع لعمل Boost للمحتوى الأعلى تفاعلاً.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>المنافسة السوقية الشرسة</strong></td>
+                                <td>التموضع الصارم حول أسلوب تصميم محدد ومطلوب جداً (الخط الدافئ الذي يدمج الحداثة المينيمالية بالطابع الخليجي).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TARGET AUDIENCE PERSONAS -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">02. الاستهداف الديموغرافي والسيكوغرافي</p>
+                <h1 class="slide-title">الشخصيات الشرائية المستهدفة (Personas)</h1>
+                <div class="grid-3" style="margin-top: 1rem;">
+                    <!-- Persona 1 -->
+                    <div class="premium-card accent-border">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.25rem; font-weight: bold;">Persona 01: أم سارة</h4>
+                            <span class="badge badge-gold">ربة منزل (35-50 سنة)</span>
+                        </div>
+                        <ul class="premium-list" style="font-size: 0.95rem;">
+                            <li><strong>الهدف:</strong> تجديد كامل للمجلس أو الصالة الرئيسية لاستقبال الضيوف والمناسبات العائلية الفخمة.</li>
+                            <li><strong>نقطة الألم:</strong> الخوف الشديد من هدر الميزانية المالية دون الحصول على نتيجة تطابق توقعاتها المخفية.</li>
+                            <li><strong>الاعتراض الشائعة:</strong> "أسعار باقات التصميم مبالغ فيها، ويمكنني اقتباس نفس التنسيق من بنترست وتنفيذه ذاتياً".</li>
+                        </ul>
+                    </div>
+                    <!-- Persona 2 -->
+                    <div class="premium-card accent-border">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.25rem; font-weight: bold;">Persona 02: أبو فهد</h4>
+                            <span class="badge badge-gold">صاحب مشروع تجاري (28-45 سنة)</span>
+                        </div>
+                        <ul class="premium-list" style="font-size: 0.95rem;">
+                            <li><strong>الهدف:</strong> تصميم مساحة تجارية (مقهى/مكتب) مبتكرة تخدم تجربة العميل وتتحول لأداة تسويق مرئية.</li>
+                            <li><strong>نقطة الألم:</strong> العجز عن التمييز بين التصميم الجمالي الظاهري والتصميم الوظيفي الاستثماري.</li>
+                            <li><strong>الاعتراض الشائعة:</strong> "أستطيع توظيف مقاول تشطيبات ينفذ الديكور مباشرة دون تكبد رسوم إضافية لمصمم داخلي".</li>
+                        </ul>
+                    </div>
+                    <!-- Persona 3 -->
+                    <div class="premium-card accent-border">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.25rem; font-weight: bold;">Persona 03: نورة</h4>
+                            <span class="badge badge-gold">عروس شابة (22-32 سنة)</span>
+                        </div>
+                        <ul class="premium-list" style="font-size: 0.95rem;">
+                            <li><strong>الهدف:</strong> بناء وتأثيث عش الزوجية أو غرفتها المستقلة بالكامل وفق أحدث الترندات العالمية المتداولة.</li>
+                            <li><strong>نقطة الألم:</strong> التشتت البصري الحاد بسبب كثرة الخيارات المعروضة رقمياً وضبابية اتخاذ القرار النهائي.</li>
+                            <li><strong>الاعتراض الشائعة:</strong> "ميزانيتي الحالية مرنة جداً ومحدودة، وأخشى عدم مواءمة المصممة للحدود المالية المتوفرة".</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="premium-card" style="padding: 1.2rem 2rem;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent-gold);">نقاط الألم المشتركة بين الجماهير</h4>
+                        <p style="font-size: 0.95rem; color: #555;">القلق الدائم من الأخطاء الكارثية في تنسيق الألوان والأبعاد، عدم القدرة على معرفة التكلفة الإنشائية التقديرية بدقة مسبقاً، الندرة الحادة في وجود مصمم يفهم خصوصية وأصالة "المجلس العربي/الخليجي" بنكهة عصرية.</p>
+                    </div>
+                    <div class="premium-card" style="padding: 1.2rem 2rem;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent-gold);">الرد الممنهج على الاعتراضات بالمحتوى</h4>
+                        <p style="font-size: 0.95rem; color: #555;">نقوم ببث محتوى علمي يثبت رياضياً كيف يوفر التصميم الهندسي المسبق آلاف الريالات المهدرة في التعديل الميداني وأخطاء الشراء العشوائية، مع صياغة باقات سعرية مرنة تناسب الميزانيات المتفاوتة معززة بشهادات حية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: BRAND POSITIONING -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">03. الهوية والتموضع الاستراتيجي</p>
+                <h1 class="slide-title">تموضع البراند ونبرة الصوت (Brand DNA)</h1>
+                <div class="grid-2" style="margin-top: 1rem; gap: 2.5rem;">
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="premium-card accent-border">
+                            <span class="subtitle" style="font-size:0.85rem; margin-bottom:0.2rem; display:block;">رسالة البراند الجوهرية</span>
+                            <h3 style="border:none; padding:0; font-size: 1.6rem; color: var(--text-dark); font-style: italic;">
+                                "نصمم لك مساحة تشبهك — مو بس شكلها حلو، لكنها تحس فيها بالراحة والفخامة بأسلوبك أنت."
+                            </h3>
+                        </div>
+                        <div class="premium-card accent-border">
+                            <span class="subtitle" style="font-size:0.85rem; margin-bottom:0.2rem; display:block;">الميزة التنافسية الفريدة (USP)</span>
+                            <p style="font-size: 1.1rem; line-height: 1.6; color: #4A4A4A;">
+                                مصممة داخلية تجمع بين الأصالة والخبرة الميدانية التنفيذية الموثقة (وليس الاكتفاء بالشهادات الأكاديمية النظرية)، وتقديم نموذج تصميمي يمزج بانسيابية مطلقة بين الطابع الخليجي الدافئ والحداثة المينيمالية، مع قنوات تواصل مبسطة ومقربة تكسر الجدار النخبوي الجاف.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="premium-card">
+                            <h3 style="font-size: 1.2rem; color: var(--accent-gold);">شخصية البراند</h3>
+                            <ul class="premium-list" style="font-size: 0.95rem;">
+                                <li><strong>دافئة وصادقة:</strong> تتحدث كصديقة خبيرة وودودة، بعيداً عن كبرياء المستشار التقليدي.</li>
+                                <li><strong>واثقة وملهمة:</strong> تعرض حقائق مشاريعها بوقار، وتدفع المتابع ليحلم ببيته المثالي.</li>
+                                <li><strong>محلية التموضع:</strong> قريبة جداً من متطلبات العائلات السعودية والترندات السائدة.</li>
+                            </ul>
+                        </div>
+                        <div class="premium-card">
+                            <h3 style="font-size: 1.2rem; color: var(--accent-gold);">نبرة الصوت (Tone)</h3>
+                            <ul class="premium-list" style="font-size: 0.95rem;">
+                                <li>أسلوب محادثة عفوي (Conversational) جذاب ومبسط.</li>
+                                <li>تجنب تام للمصطلحات الإنجليزية أو الأكاديمية المعقدة دون تفكيكها وشرحها.</li>
+                                <li>استخدام عفوي وذكي للتعابير السعودية الدارجة (مثل: "يفرق وايد"، "يعطيك الإحساس"، "جربيها ببيتك").</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: SMART GOALS -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">04. المستهدفات التشغيلية</p>
+                <h1 class="slide-title">الأهداف التسويقية الذكية (SMART Goals)</h1>
+                <div class="premium-table-wrapper" style="margin-top: 1.5rem;">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%; text-align: center;">#</th>
+                                <th style="width: 27%;">الهدف الاستراتيجي</th>
+                                <th style="width: 65%;">التفصيل الرقمي والمحدد زمنياً (SMART Specification)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">1</span></td>
+                                <td><strong>بناء وعي مؤسسي بالبراند</strong></td>
+                                <td>الوصول بمعدل الظهور إلى شريحة لا تقل عن <span style="color:var(--accent-gold); font-weight:bold;">100,000 مستخدم فريد شهرياً</span> بنهاية الشهر الثالث عبر انستقرام وتيك توك بالتكامل.</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">2</span></td>
+                                <td><strong>نمو المتابعين المهتمين</strong></td>
+                                <td>جذب وتأسيس قاعدة جماهيرية تتراوح بين <span style="color:var(--accent-gold); font-weight:bold;">1000 إلى 3000 متابع حقيقي مستهدف</span> (أصحاب عقارات، مقبلين على زواج) خلال الـ 90 يوماً.</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">3</span></td>
+                                <td><strong>رفع معدلات التفاعل العضوي</strong></td>
+                                <td>تحقيق واستدامة معدل تفاعل كلي (Engagement Rate) يتراوح بين <span style="color:var(--accent-gold); font-weight:bold;">5% إلى 8%</span> على المنشورات الأساسية وسلاسل الكاروسيل بنهاية الشهر الثاني.</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">4</span></td>
+                                <td><strong>تعزيز المصداقية والدليل الاجتماعي</strong></td>
+                                <td>صياغة ونشر <span style="color:var(--accent-gold); font-weight:bold;">5 إلى 10 قصص نجاح وشهادات عملاء حقيقية</span> (Testimonials) مصورة أو مكتوبة بشكل جذاب وموثق خلال 3 أشهر.</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">5</span></td>
+                                <td><strong>بناء قاعدة التواصل والليدز</strong></td>
+                                <td>توليد واستقبال ما بين <span style="color:var(--accent-gold); font-weight:bold;">30 إلى 50 استفساراً مباشراً مؤهلاً</span> (عبر الواتساب/الدايركت) لطلب خدمات التصميم الفعلي خلال مدة الخطة.</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">6</span></td>
+                                <td><strong>إطلاق ناجح للبورتفوليو</strong></td>
+                                <td>تنفيذ خطة بث متدرجة ومحكمة لمشاريع البورتفوليو بنهاية الشهر الأول تحقق معدل تفاعل يعادل <span style="color:var(--accent-gold); font-weight:bold;">ضعف (2x)</span> متوسط أداء الحسابات العادية.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: CONTENT PILLARS STRATEGY -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">05. هندسة المحتوى الرقمي</p>
+                <h1 class="slide-title">محاور استراتيجية المحتوى (Content Pillars)</h1>
+                <div class="premium-table-wrapper" style="margin-top: 1rem;">
+                    <table class="premium-table" style="font-size: 0.95rem;">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">المحور الاستراتيجي</th>
+                                <th style="width: 20%;">الهدف التكتيكي</th>
+                                <th style="width: 60%;">أمثلة عملية ونماذج التطبيق الفعلي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. التعليمي (Educational)</strong></td>
+                                <td>إثبات الخبرة وبناء سلطة معرفية</td>
+                                <td>"3 أخطاء شائعة في توزيع الإضاءة بالمجالس"، "كيف تختارين لون الجدار الصحيح بناءً على مساحة الصالة"، كاروسيل: خطوات اختيار المقاسات الصح للأثاث.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. الملهم (Inspirational)</strong></td>
+                                <td>تحفيز الخيال وربطه بذوق المصممة</td>
+                                <td>لوحات المود بورد (Moodboards) لأنماط التصميم (البوهيمي، المينيمال، النيومودرن)، ريلز جولات سريعة في زوايا مؤثثة مع موسيقى وتأثيرات ناعمة.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. قبل وبعد (Before & After)</strong></td>
+                                <td>تجسيد قوة التحول والإقناع البصري</td>
+                                <td>فيديوهات ريلز تعتمد على الانتقال الإيقاعي السريع من مساحة كئيبة ومبعثرة (قبل) إلى تحفة معمارية متناسقة (بعد)، وصور المقارنات الدقيقة الثابتة.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. كواليس العمل (Behind Scenes)</strong></td>
+                                <td>أنسنة العلامة وإثبات الجدية الميدانية</td>
+                                <td>فلوق سريع "يوم في حياة مصممة داخلية"، توثيق كواليس زيارات المواقع الإنشائية، واختيار عينات الأقمشة من الموردين، ورحلة تجهيز مواقع التصوير.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. العلامة الشخصية (Personal)</strong></td>
+                                <td>بناء الولاء العاطفي والارتباط الإنساني</td>
+                                <td>قصة بداية الشغف بالتصميم، التحديات التي واجهتها في أول مشروع ميداني، فيديوهات عفوية تتحدث فيها مباشرة للجمهور للإجابة على تساؤلاتهم الشخصية.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. الدليل الاجتماعي (Social Proof)</strong></td>
+                                <td>كسر التردد وتأكيد المصداقية السوقية</td>
+                                <td>عرض لقطات من محادثات الواتساب مع العميلات يشيدون بالالتزام بالمواعيد والذوق، وقصص تفصيلية للمشاريع: التحدي الأصلي، وكيف تم حله معمارياً.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: CROSS-PLATFORM STRATEGY -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">06. توزيع قنوات النشر الرقمية</p>
+                <h1 class="slide-title">استراتيجية المنصات (Instagram, TikTok & Snapchat)</h1>
+                <div class="grid-3" style="margin-top: 1.5rem;">
+                    <!-- Instagram -->
+                    <div class="premium-card accent-border">
+                        <div style="margin-bottom: 1rem;"><span class="badge badge-dark">INSTAGRAM</span></div>
+                        <h3 style="font-size:1.3rem;">معرض الأعمال الفاخر والمصداقية</h3>
+                        <ul class="premium-list" style="font-size:0.95rem; color:#4A4A4A;">
+                            <li><strong>الدور الاستراتيجي:</strong> الواجهة الرسمية للبراند وبناء الوعي عالي الجودة والـ Portfolio الدائم.</li>
+                            <li><strong>هيكلة المحتوى:</strong> التركيز على الريلز بنسبة (60%)، الكاروسيل التعليمي الفخم (25%)، والمنشورات الثابتة عالية الجودة (15%).</li>
+                            <li><strong>تكتيكات إضافية:</strong> بايو احترافي دقيق مع رابط واتساب مباشر، وهايلايتس منظمة: (مشاريعنا، آراء، كواليس، نصائح).</li>
+                        </ul>
+                    </div>
+                    <!-- TikTok -->
+                    <div class="premium-card accent-border">
+                        <div style="margin-bottom: 1rem;"><span class="badge badge-dark">TIKTOK</span></div>
+                        <h3 style="font-size:1.3rem;">آلة الانتشار الفيروسي السريع</h3>
+                        <ul class="premium-list" style="font-size:0.95rem; color:#4A4A4A;">
+                            <li><strong>الدور الاستراتيجي:</strong> الاختراق الخوارزمي السريع للوصول لآلاف الجماهير الجديدة خارج نطاق المتابعين الحاليين.</li>
+                            <li><strong>هيكلة المحتوى:</strong> مقاطع فيديو قصيرة جداً (15-40 ثانية)، طاقة بصرية وحركية عالية، التركيز على التحولات الصادمة والمفاجئة.</li>
+                            <li><strong>تكتيكات إضافية:</strong> أسلوب عفوي تماماً، توظيف دقيق لأصوات وموسيقى الترند المتداولة بالمملكة، ونشر كثيف (3-4 مرات أسبوعياً).</li>
+                        </ul>
+                    </div>
+                    <!-- Snapchat -->
+                    <div class="premium-card accent-border">
+                        <div style="margin-bottom: 1rem;"><span class="badge badge-dark">SNAPCHAT</span></div>
+                        <h3 style="font-size:1.3rem;">المجتمع المقرب واليوميات الحية</h3>
+                        <ul class="premium-list" style="font-size:0.95rem; color:#4A4A4A;">
+                            <li><strong>الدور الاستراتيجي:</strong> التفاعل اليومي اللحظي غير المصقول الذي يثق فيه الجمهور السعودي لبناء صفقات ومبيعات.</li>
+                            <li><strong>هيكلة المحتوى:</strong> توثيق حي ومباشر وسريع من مواقع العمل، الرد الفوري بالفيديو على الأسئلة الشائعة، استشارات سريعة عفوية.</li>
+                            <li><strong>تكتيكات إضافية:</strong> يتم تفعيله بقوة في <span style="color:var(--accent-gold); font-weight:bold;">الشهر الثاني</span> بعد استقرار واستدامة محتوى الإنستقرام والتيك توك لتجنب تشتيت المجهود.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: PAID ADS STRATEGY -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">07. الاستثمار الترويجي المدفوع</p>
+                <h1 class="slide-title">استراتيجية الحملات الإعلانية المدفوعة (Paid Ads)</h1>
+                <div class="grid-2" style="margin-top: 1rem; align-items: start;">
+                    <div class="premium-table-wrapper">
+                        <table class="premium-table" style="font-size: 0.95rem;">
+                            <thead>
+                                <tr>
+                                    <th>المرحلة الزمنية</th>
+                                    <th>الميزانية</th>
+                                    <th>الهدف التكتيكي الرئيسي</th>
+                                    <th>نوع الحملة الإعلانية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>الشهر الأول</strong></td>
+                                    <td>1200 ريال</td>
+                                    <td>الوعي ونشر الهوية (Awareness)</td>
+                                    <td>Boost مدفوع لأفضل منشورين/ريلز حققا تفاعلاً عضوياً مميزاً.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>الشهر الثاني</strong></td>
+                                    <td>1650 ريال</td>
+                                    <td>توليد التفاعل (Engagement)</td>
+                                    <td>حملات تفاعل مكثفة على محتوى (قبل وبعد) وقصص العميلات الحية.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>الشهر الثالث</strong></td>
+                                    <td>1650 ريال</td>
+                                    <td>التحويل وجمع الاستفسارات</td>
+                                    <td>حملات رسائل مباشرة وتوجيه حركة المرور (Traffic/Messages) للواتساب.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="premium-card accent-border" style="padding: 1.5rem 2rem;">
+                        <h3>مصفوفة الاستهداف الدقيق وعناصر الـ KPIs المتوقعة</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 1rem; color: #555;"><strong>المنصة المفضلة:</strong> Meta Ads (Instagram Manager) لدقته المتناهية في إدارة الميزانيات الصغيرة عبر قوالب الريلز والفيديو رأسي التنسيق.</p>
+                        <ul class="premium-list" style="font-size: 0.95rem; color: #4A4A4A;">
+                            <li><strong>النطاق الجغرافي:</strong> المملكة العربية السعودية (التركيز المكثف على: الرياض، جدة، المنطقة الشرقية).</li>
+                            <li><strong>الشريحة العمرية والاهتمامات:</strong> 22-55 سنة؛ المهتمين بـ (ديكور المنزل، الأثاث الفاخر، العقارات، التجديد والتشطيب، Pinterest).</li>
+                            <li><strong>مؤشرات الأداء (Expected KPIs):</strong> تكلفة الألف ظهور (CPM) 8-15 ريال، تكلفة الرسالة/الاستفسار المؤهل 5-15 ريال، وإجمالي وصول متوقع يتجاوز <span style="color:var(--accent-gold); font-weight:bold;">120,000 إلى 220,000 حساب</span> بالتكامل مع التمدد العضوي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: 3-MONTH CONTENT CALENDAR -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">08. الهندسة الزمنية للمحتوى</p>
+                <h1 class="slide-title">خارطة التقويم التسويقي عبر 3 أشهر</h1>
+                <div class="grid-3" style="margin-top: 1.5rem;">
+                    <!-- Month 1 -->
+                    <div class="premium-card">
+                        <div style="position: absolute; top: -15px; right: 20px; background-color: var(--accent-gold); color:#FFF; padding: 2px 10px; font-weight: bold; font-size:0.9rem;">الشهر الأول</div>
+                        <h3 style="margin-top: 0.5rem;">التأسيس وهندسة التشويق</h3>
+                        <p style="font-size: 0.95rem; color: var(--muted-clay); font-weight: bold; margin-bottom: 0.8rem;">(Foundation & Teasing)</p>
+                        <ul class="premium-list" style="font-size: 0.9rem;">
+                            <li>التركيز الشامل على تهيئة وتثبيت الهوية البصرية الموحدة والراقية للحسابات (بايو، ألوان، قوالب).</li>
+                            <li>بث مكثف لمحتوى "خلف كواليس التصوير" الحالي لخلق حالة ترقب فضولي عارمة قبل الإطلاق الرسمي للأعمال.</li>
+                            <li>تفعيل محتوى الـ Personal Branding لتعريف الجمهور بالإنسانة المصممة وبناء جسر ثقة مبكر.</li>
+                        </ul>
+                    </div>
+                    <!-- Month 2 -->
+                    <div class="premium-card">
+                        <div style="position: absolute; top: -15px; right: 20px; background-color: var(--accent-gold); color:#FFF; padding: 2px 10px; font-weight: bold; font-size:0.9rem;">الشهر الثاني</div>
+                        <h3 style="margin-top: 0.5rem;">الإطلاق الرسمي وتوليد التفاعل</h3>
+                        <p style="font-size: 0.95rem; color: var(--muted-clay); font-weight: bold; margin-bottom: 0.8rem;">(Launch & Engagement)</p>
+                        <ul class="premium-list" style="font-size: 0.9rem;">
+                            <li>التدشين الرسمي للبورتفوليو عبر نشر أول 3-5 مشاريع منفذة باحترافية وبثها بشكل متدرج ومدروس.</li>
+                            <li>تكثيف نشر محتوى المقارنات العميقة (قبل وبعد) لبرهنة الكفاءة الهندسية وتوليد صدمات بصرية جاذبة.</li>
+                            <li>إطلاق أولى حملات التفاعل المدفوعة وبدء النشر اليومي العفوي عبر سناب شات لتعميق الروابط.</li>
+                        </ul>
+                    </div>
+                    <!-- Month 3 -->
+                    <div class="premium-card">
+                        <div style="position: absolute; top: -15px; right: 20px; background-color: var(--accent-gold); color:#FFF; padding: 2px 10px; font-weight: bold; font-size:0.9rem;">الشهر الثالث</div>
+                        <h3 style="margin-top: 0.5rem;">التموضع القوي والتحويل البيعي</h3>
+                        <p style="font-size: 0.95rem; color: var(--muted-clay); font-weight: bold; margin-bottom: 0.8rem;">(Positioning & Conversion)</p>
+                        <ul class="premium-list" style="font-size: 0.9rem;">
+                            <li>ترسيخ الصورة الذهنية للمصممة كخيار أول وموثوق للتصميم الراقي في السوق المحلي.</li>
+                            <li>تحويل طاقة الجمهور المتفاعل طوال الشهرين السابقين إلى استفسارات وطلبات تسعير فعلية عبر حملات الرسائل والواتساب.</li>
+                            <li>تحليل أداء المحتوى التاريخي بالكامل وعزل الأنماط الأكثر جذباً واستدامة لتثبيتها في المستقبل.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: WEEKLY PUBLISHING MATRIX -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">09. الإيقاع التشغيلي للنشر</p>
+                <h1 class="slide-title">جدول النشر الأسبوعي ومصفوفة النماذج (CTAs)</h1>
+                <div class="grid-2" style="margin-top: 1rem; align-items: start;">
+                    <div class="premium-table-wrapper">
+                        <table class="premium-table" style="font-size: 0.95rem;">
+                            <thead>
+                                <tr>
+                                    <th>نوع المحتوى الرقمي</th>
+                                    <th>منصة إنستقرام</th>
+                                    <th>منصة تيك توك</th>
+                                    <th>منصة سناب شات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ريلز / فيديو عمودي</strong></td>
+                                    <td>3-4 مقاطع أسبوعياً</td>
+                                    <td>3-4 مقاطع أسبوعياً</td>
+                                    <td>مقاطع يومية قصيرة جداً</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>منشورات / كاروسيل</strong></td>
+                                    <td>2-3 منشورات أسبوعياً</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ستوريز (Stories)</strong></td>
+                                    <td>يومياً (2-4 ستوري تفاعلي)</td>
+                                    <td>—</td>
+                                    <td>يومياً بشكل مستمر</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>بث مباشر / تفاعل حي</strong></td>
+                                    <td>مرة كل أسبوعين (اختياري)</td>
+                                    <td>—</td>
+                                    <td>حسب المتاح ميدانياً</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="premium-card accent-border" style="padding: 1.5rem 2rem;">
+                        <h3>هندسة النداءات والتوجيه (مكتبة الـ CTA)</h3>
+                        <p style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;">يتم توجيه كل قطعة محتوى لطلب إجراء محدد لضمان تحفيز خوارزميات المنصات أو توليد اتصالات بيعية حقيقية:</p>
+                        <ul class="premium-list" style="font-size: 0.95rem; color: #4A4A4A;">
+                            <li><strong>للمقاطع والريلز:</strong> "احفظي الريل هذا، بتحتاجينه أكيد لاحقاً عند تأثيث بيتك" | "علّقي بكلمة (أبيها) لو عجبك هذا الستايل وبنرسل لك تفاصيله بالدايركت".</li>
+                            <li><strong>للقصص والستوري التفاعلي:</strong> "صوّتي بالملصق: أي الستايلين تفضلين للمجلس؟ 🅰️ دافئ / 🅱️ فخم وعصري" | "اضغطي على الرابط للاستشارة الفورية مجاناً".</li>
+                            <li><strong>للمنشورات التعليمية الفخمة:</strong> "اقرأي لآخر سلايد لمعرفة أهم نقطة توفر ميزانيتك" | "تواصل معنا الآن عبر الواتساب لطلب عرض السعر المبدئي لمشروعك القادم".</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: PARTNERSHIPS & COMPETITORS -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">10. الشراكات والتحليل التنافسي</p>
+                <h1 class="slide-title">أفكار التعاون واستراتيجية التفوق على المنافسين</h1>
+                <div class="grid-2" style="margin-top: 1rem;">
+                    <div class="premium-card accent-border">
+                        <h3>شبكة العلاقات والشراكات الاستراتيجية (Collaborations)</h3>
+                        <div class="premium-table-wrapper" style="box-shadow: none; border: none; margin-top: 0.5rem;">
+                            <table class="premium-table" style="font-size: 0.9rem;">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 35%;">نوع الشريك المستهدف</th>
+                                        <th style="width: 65%;">الآلية العملية للتعاون المشترك</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>المؤثرين المحليين (Micro)</strong></td>
+                                        <td>مؤثرات لايف ستايل وديكور (5K-50K متابع) بنظام المقايضة: تصميم ركن خاص في منزلهن مقابل تغطية إعلانية ونشر مستمر لحساب المصممة.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>صناع ومحلات الأثاث الفخم</strong></td>
+                                        <td>محلات إضاءة، ستائر، وسجاد محلي: دمج منتجاتهم الفاخرة ضمن تصاميم ومود بورد المصممة مقابل ترويج متبادل ونسب خصم خاص للعميلات.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>المقاولون ومكاتب الهندسة</strong></td>
+                                        <td>بناء شبكة إحالات متبادلة مستدامة (المقاول يوصي بالمصممة لتنفيذ الديكور الداخلي لعملائه، والمصممة توجه عميلاتها له للتنفيذ الميداني).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="premium-card" style="border-right: 4px solid var(--accent-gold);">
+                        <h3>نقاط ضعف المنافسين وكيفية اقتناص التميز</h3>
+                        <ul class="premium-list" style="font-size: 0.95rem; margin-top: 0.5rem;">
+                            <li><strong>المحتوى البارد والنخبوي:</strong> يكتفي أغلب المصممين بعرض صور استوديو هندسية جافة دون إظهار الجانب الإنساني. <span style="color:var(--accent-gold); font-weight:bold;">ميزتنا:</span> بناء صوت شخصي دافئ وقريب جداً من الجمهور (أنستة العلامة).</li>
+                            <li><strong>ضبابية الأسعار وآلية العمل:</strong> غياب الشفافية يرفع حاجز الخوف لدى العميل. <span style="color:var(--accent-gold); font-weight:bold;">ميزتنا:</span> شرح مرئي مبسط وبثقافة محلية لخطوات العمل والتكلفة التقديرية بدقة.</li>
+                            <li><strong>إهمال البناء العضوي (Community):</strong> الاعتماد الكلي على الإعلانات الممولة المباشرة للبيع. <span style="color:var(--accent-gold); font-weight:bold;">ميزتنا:</span> تأسيس رابطة مجتمعية قوية قائمة على تقديم قيمة تعليمية حقيقية ومجانية أولاً قبل طلب الشراء.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: 90-DAY WEEK-BY-WEEK BLUEPRINT -->
+        <div class="slide">
+            <div class="slide-content">
+                <p class="subtitle">11. الخطة التنفيذية الزمنية</p>
+                <h1 class="slide-title">مخطط العمل التفصيلي لـ 90 يوماً (أسبوعاً بأسبوع)</h1>
+                <div class="premium-table-wrapper" style="margin-top: 1rem;">
+                    <table class="premium-table" style="font-size: 0.9rem;">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">الشهر</th>
+                                <th style="width: 10%;">الأسبوع</th>
+                                <th style="width: 25%;">التركيز الاستراتيجي الرئيسي</th>
+                                <th style="width: 40%;">المهام التنفيذية والتشغيلية الدقيقة</th>
+                                <th style="width: 15%;">الحملات الإعلانية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Month 1 -->
+                            <tr>
+                                <td rowspan="4" style="background-color: #F5EFEB; font-weight: bold; text-align: center; vertical-align: middle;">الشهر الأول:<br>التأسيس والتشويق</td>
+                                <td style="text-align: center;"><span class="badge badge-dark">W1</span></td>
+                                <td><strong>إعداد الحسابات الرقمية</strong></td>
+                                <td>صياغة البايو الاحترافي، هندسة الهوية البصرية، إنشاء تبويبات الهايلايتس، نشر أول منشور تعريفي للعلامة الشخصية وكواليس التصوير الأولى.</td>
+                                <td>لا يوجد إعلانات</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W2</span></td>
+                                <td><strong>بناء المحتوى التأسيسي</strong></td>
+                                <td>إنتاج ونشر 2-3 مقاطع ريلز تعليمية، صياغة كاروسيل نصائح الألوان، تكثيف الستوريز اليومية لعرض فلسفة التصميم الداخلي المبتكرة.</td>
+                                <td>لا يوجد إعلانات</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W3</span></td>
+                                <td><strong>التشويق الحاد للإطلاق</strong></td>
+                                <td>بدء العد التنازلي التفاعلي عبر الستوري، نشر القصة الشخصية للمصممة، طرح سؤال تفاعلي مشوق لاختيار أول مشروع سيتم كشف الستار عنه.</td>
+                                <td>لا يوجد إعلانات</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W4</span></td>
+                                <td><strong>تجهيز وهندسة التدشين</strong></td>
+                                <td>عزل وتحليل المحتويات الأعلى أداءً، إعداد ملفات صور وفيديوهات المشروع الأول وجدولة الحملة الترويجية الأولى.</td>
+                                <td>تفعيل 1200 ريال (حملة وعي وظهور)</td>
+                            </tr>
+                            <!-- Month 2 -->
+                            <tr>
+                                <td rowspan="4" style="background-color: #EFE8E1; font-weight: bold; text-align: center; vertical-align: middle;">الشهر الثاني:<br>الإطلاق والتفاعل</td>
+                                <td style="text-align: center;"><span class="badge badge-dark">W5</span></td>
+                                <td><strong>الإطلاق الرسمي الحاشد</strong></td>
+                                <td>بث أول مشروع متكامل للبورتفوليو (ألبوم صور فخم + ريلز جولة معمارية)، تثبيت المنشور بأعلى البروفايل، وإطلاق الحملة المدفوعة.</td>
+                                <td>من ميزانية الشهر (1650 ريال)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W6</span></td>
+                                <td><strong>تثبيت الأدلة الاجتماعية</strong></td>
+                                <td>نشر أولى قصص نجاح العميلات (Client Story)، بدء تفعيل الاستفتاءات اليومية والكويزات المعمارية، وتدشين النشر عبر سناب شات حياً.</td>
+                                <td>حملة التفاعل مستمرة</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W7</span></td>
+                                <td><strong>البث المتدرج للمشاريع</strong></td>
+                                <td>كشف الستار عن المشروع الثاني في البورتفوليو، ركوب موجة ترند ديكور محلي، ومراقبة تساؤلات المتابعين والرد عليها فوراً بفيديوهات مخصصة.</td>
+                                <td>حملة التفاعل مستمرة</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W8</span></td>
+                                <td><strong>مراجعة وتدقيق منتصف الخطة</strong></td>
+                                <td>نشر المشروع الثالث، إجراء تحليل متكامل لأرقام التفاعل والمشاهدات للشهر الثاني وتحديد نوعية المحتوى الأقوى لمضاعفته مستقبلاً.</td>
+                                <td>تقييم وتحسين العائد</td>
+                            </tr>
+                            <!-- Month 3 -->
+                            <tr>
+                                <td rowspan="4" style="background-color: #E9DFD5; font-weight: bold; text-align: center; vertical-align: middle;">الشهر الثالث:<br>التموضع والتحويل</td>
+                                <td style="text-align: center;"><span class="badge badge-dark">W9</span></td>
+                                <td><strong>تكثيف قصص النجاح</strong></td>
+                                <td>نشر المشروع الرابع الفاخر، صياغة ونشر شهادتين إضافيتين موثقتين من عميلات سابقات، وتفعيل حملة الرسائل الإعلانية المباشرة لواتساب.</td>
+                                <td>تفعيل 1650 ريال (حملة رسائل وتحويل)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W10</span></td>
+                                <td><strong>تعزيز التموضع التنافسي</strong></td>
+                                <td>بث محتوى إستراتيجي فخم يلخص ويوضح "لماذا تختارينني كمصممة لبيتك؟" لتأكيد الميزة التنافسية بطرق ذكية غير مباشرة.</td>
+                                <td>حملة الرسائل مستمرة</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W11</span></td>
+                                <td><strong>تثبيت كتلة الولاء النهائي</strong></td>
+                                <td>نشر المشروع الخامس والأخير في الخطة، تفعيل مسابقات وهدايا تفاعلية خفيفة (استشارة سريعة مجانية)، وجمع تطلعات وملاحظات الجمهور.</td>
+                                <td>حملة الرسائل مستمرة</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><span class="badge badge-dark">W12</span></td>
+                                <td><strong>التقييم الشامل والعبور للمستقبل</strong></td>
+                                <td>استخراج تقرير الأداء الختامي لـ 90 يوماً (الوصول، المتابعين، الاستفسارات الفعيلة وتكلفتها)، وبناء وتخطيط خطة الربع السنوي الجديد.</td>
+                                <td>مراجعة الإنفاق الختامي</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: CONCLUSION -->
+        <div class="slide theme-dark">
+            <div class="slide-content" style="justify-content: center; text-align: center;">
+                <p class="subtitle" style="color: var(--accent-gold);">ملاحظة ختامية وإرشاد تشغيلي</p>
+                <h1 style="font-size: 3rem; margin-bottom: 2rem;">المرونة الحركية هي سر النجاح الرقمي</h1>
+                <div class="title-divider"></div>
+                <p style="max-width: 850px; margin: 0 auto; font-size: 1.25rem; line-height: 1.8; color: #D3D3D3;">
+                    هذه الاستراتيجية التسويقية تم تصميمها وهندستها ككائن حي ونقطة انطلاق فائقة المرونة وليست قالباً مصمتًا جامداً. السر الأكبر يكمن في المراجعة التحليلية الصارمة للأداء الفعلي ومؤشرات الـ KPIs كل أسبوعين، وإعادة توجيه كتلة الميزانية الإعلانية الرشيقة دائماً وأبداً لدعم وريادة المحتوى الفيروسي الذي أثبت كفاءة وجاذبية عضوية مطلقة أولاً في الميدان الرقمي السعودي.
+                </p>
+                <p style="margin-top: 3rem; color: var(--accent-gold); font-weight: bold; font-size: 1.2rem; letter-spacing: 1px;">
+                    END OF STRATEGY DECK — READY FOR EXECUTION
+                </p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION CONTROLS -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">←</button>
+            <span class="slide-indicator" id="slideIndicator">1 / 14</span>
+            <button class="nav-btn" id="nextBtn">→</button>
+        </div>
+
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideIndicator = document.getElementById('slideIndicator');
+        const progressBar = document.getElementById('progressBar');
+        
+        let currentSlideIndex = 0;
+        const totalSlides = slides.length;
+
+        function updateSlidePosition() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            // Update Indicator Text
+            slideIndicator.textContent = `${currentSlideIndex + 1} / ${totalSlides}`;
+            
+            // Update Progress Bar width
+            const progressPercentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+            } else {
+                currentSlideIndex = 0; // Loop back to start
+            }
+            updateSlidePosition();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+            } else {
+                currentSlideIndex = totalSlides - 1; // Loop to end
+            }
+            updateSlidePosition();
+        });
+
+        // Add Keyboard Arrow Controls for Professional Presentation Flow
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                // Since it's RTL, Left Arrow can mean forward or backward depending on preference, 
+                // we'll assign standard controls: Left for previous slide in RTL layout
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    updateSlidePosition();
+                }
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                if (currentSlideIndex < totalSlides - 1) {
+                    currentSlideIndex++;
+                    updateSlidePosition();
+                }
+            }
+        });
+
+        // Initial Progress Bar setup
+        updateSlidePosition();
+    </script>
+</body>
+</html>
